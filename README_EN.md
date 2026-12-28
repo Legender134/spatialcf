@@ -57,4 +57,4 @@ The user repository is [Legender134/spatialcf](https://github.com/Legender134/sp
 - [Adapters](docs/adapters.md)
 - [Python API](docs/api.md)
 
-SpatialCF is licensed under [Apache License 2.0](LICENSE).
+You may use, modify and redistribute Legender134’s original SpatialCF material for noncommercial purposes under the [Noncommercial Use License](LICENSE). Commercial use requires separate prior written permission from the relevant rights holders. Other contributions and earlier grants retain their original terms. See [NOTICE](NOTICE) for attribution and the retained Apache 2.0 text.

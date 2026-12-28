@@ -45,12 +45,18 @@ def test_built_wheel_metadata_has_v011_license_and_self_contained_test_extra(
             name for name in archive.namelist() if name.endswith(".dist-info/METADATA")
         )
         assert len(metadata_names) == 1
+        for name in ("LICENSE", "NOTICE"):
+            member, = (
+                path for path in archive.namelist()
+                if path.endswith(f".dist-info/licenses/{name}")
+            )
+            assert archive.read(member) == (ROOT / name).read_bytes()
         metadata = BytesParser(policy=policy.default).parsebytes(
             archive.read(metadata_names[0])
         )
 
     assert metadata["Version"] == "0.1.1"
-    assert metadata["License-Expression"] == "Apache-2.0"
+    assert metadata["License-Expression"] == "LicenseRef-Legender134-Noncommercial-1.0"
     assert set(metadata.get_all("Provides-Extra", [])) == {"ai2thor", "test"}
     requirements = metadata.get_all("Requires-Dist", [])
     assert requirements.count("ai2thor<6,>=5; extra == 'ai2thor'") == 1

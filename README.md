@@ -57,4 +57,4 @@ CPU general 数据集包含 `input.json`、`catalog.json`、`terminals.json`、`
 - [Adapter](docs/adapters.md)
 - [Python API](docs/api.md)
 
-SpatialCF 采用 [Apache License 2.0](LICENSE) 许可。
+SpatialCF 中维护者有权许可的原创代码、测试、示例和文档允许非商业使用、修改和再分发。商用须事先取得相关权利人的书面授权，详见[非商业使用许可](LICENSE)。其他贡献和历史版本的原有授权不变，署名和原 Apache 2.0 条款见 [NOTICE](NOTICE)。

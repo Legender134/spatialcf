@@ -407,11 +407,15 @@ def test_every_local_readme_link_resolves() -> None:
             assert resolved.is_file(), (readme, target)
 
 
-def test_license_is_unmodified_apache_2() -> None:
-    payload = (ROOT / "LICENSE").read_bytes()
-    assert hashlib.sha256(payload).hexdigest() == (
-        "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-    )
+def test_license_limits_the_original_work_to_noncommercial_use() -> None:
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert license_text.startswith("Noncommercial Use License 1.0\n")
+    assert "modify and redistribute" in license_text
+    assert "Commercial use requires separate prior written permission" in license_text
+    assert "contributions still covered by Apache-2.0" in license_text
+    for name in ("README.md", "README_EN.md"):
+        readme = (ROOT / name).read_text(encoding="utf-8")
+        assert "](LICENSE)" in readme and "](NOTICE)" in readme
 
 
 def test_notice_is_factual_and_has_no_guessed_third_party_notice() -> None:
@@ -422,4 +426,15 @@ def test_notice_is_factual_and_has_no_guessed_third_party_notice() -> None:
         b"This product includes software developed by the SpatialCF "
         b"contributors.\n"
     )
-    assert (ROOT / "NOTICE").read_bytes() == expected
+    preserved = (
+        b"\nThe following Apache License text is preserved for contributions that\n"
+        b"remain under Apache-2.0 and as a record of the terms of earlier versions.\n"
+        b"It is not an alternative license for the material covered by the current\n"
+        b"Noncommercial Use License.\n"
+    )
+    notice = (ROOT / "NOTICE").read_text(encoding="utf-8").encode("utf-8")
+    assert notice.startswith(expected + preserved)
+    apache = notice[len(expected + preserved) :]
+    assert hashlib.sha256(apache).hexdigest() == (
+        "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    )
